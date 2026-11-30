@@ -1,0 +1,52 @@
+; PICA200 Vertex Shader for Roblox 3DS (2015)
+; Uniforms
+.fvec projection[4], modelView[4]
+
+; Constants
+.constf myconst(0.0, 1.0, 0.35, 0.65)
+.constf lightDir(0.45, 0.80, 0.35, 0.0)
+.alias  zeros myconst.xxxx
+.alias  ones  myconst.yyyy
+
+; Outputs
+.out outpos position
+.out outclr color
+
+; Inputs (v0 = pos, v1 = normal, v2 = color)
+.alias inpos v0
+.alias innrm v1
+.alias inclr v2
+
+.proc main
+	; Force w = 1.0 for position
+	mov r0.xyz, inpos
+	mov r0.w,   ones
+
+	; Transform position by modelView
+	dp4 r1.x, modelView[0], r0
+	dp4 r1.y, modelView[1], r0
+	dp4 r1.z, modelView[2], r0
+	dp4 r1.w, modelView[3], r0
+
+	; Transform by projection
+	dp4 outpos.x, projection[0], r1
+	dp4 outpos.y, projection[1], r1
+	dp4 outpos.z, projection[2], r1
+	dp4 outpos.w, projection[3], r1
+
+	; Simple directional sunlight + ambient shading
+	; (PICA200 requires constant registers to be in src1, never src2)
+	dp3 r2.x, modelView[0], innrm
+	dp3 r2.y, modelView[1], innrm
+	dp3 r2.z, modelView[2], innrm
+	dp3 r3.x, lightDir, r2
+	max r3.x, zeros, r3.x
+	mul r3.x, myconst.w, r3.x
+	add r3.x, myconst.z, r3.x
+	min r3.x, ones, r3.x
+
+	; Apply lighting to vertex color, preserve alpha
+	mul outclr.xyz, inclr.xyz, r3.xxx
+	mov outclr.w, inclr.w
+	end
+.end

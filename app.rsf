@@ -1,0 +1,64 @@
+BasicInfo:
+  Title                   : "Roblox 3DS 2015"
+  CompanyCode             : "HB"
+  ProductCode             : "CTR-P-RBLX"
+  ContentType             : Application
+  Logo                    : Homebrew
+
+TitleInfo:
+  UniqueId                : 0x0F512
+  Category                : Application
+
+Option:
+  UseOnSD                 : true
+  EnableCompress          : true
+  FreeProductCode         : true
+  EnableCrypt             : false
+  MediaFootPadding        : false
+
+AccessControlInfo:
+  CoreVersion             : 2
+  DescVersion             : 2
+  ReleaseKernelMajor      : "02"
+  ReleaseKernelMinor      : "33"
+  UseExtSaveData          : false
+  FileSystemAccess:
+   - DirectSdmc
+  MemoryType              : Application
+  SystemMode              : 64MB
+  IdealProcessor          : 0
+  AffinityMask            : 1
+  Priority                : 16
+  MaxCpu                  : 0x9E
+  DisableDebug            : false
+  EnableForceDebug        : false
+  CanWriteSharedPage      : false
+  CanUsePrivilegedPriority: false
+  CanUseNonAlphabetAndNumber: true
+  PermitMainFunctionArgument: true
+  CanShareDeviceMemory    : true
+  RunnableOnSleep         : false
+  SpecialMemoryArrange    : false
+  ResourceLimitCategory   : Application
+
+SystemControlInfo:
+  SaveDataSize            : 0KB
+  RemasterVersion         : 0
+  StackSize               : 0x40000
+  Dependency:
+    am                    : 0x0004013000001502L
+    cfg                   : 0x0004013000001702L
+    codec                 : 0x0004013000001802L
+    dsp                   : 0x0004013000001a02L
+    fs                    : 0x0004013000001102L
+    gsp                   : 0x0004013000001c02L
+    hid                   : 0x0004013000001d02L
+    ir                    : 0x0004013000003302L
+    mic                   : 0x0004013000002002L
+    ndm                   : 0x0004013000002b02L
+    news                  : 0x0004013000003502L
+    nwm                   : 0x0004013000002d02L
+    ptm                   : 0x0004013000002202L
+    pxi                   : 0x0004013000001402L
+    soc                   : 0x0004013000002e02L
+    ssl                   : 0x0004013000002f02L
